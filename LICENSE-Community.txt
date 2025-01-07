@@ -1,0 +1,216 @@
+mufem (Community) License Agreement
+Version 1.0, 5 December 2026
+
+Copyright (c) 2023-2026 Raiden Numerics GK. All rights reserved.
+
+This License Agreement ("License") is between you and Raiden Numerics GK
+(雷電ニューメリックス合同会社, corporate number 3010603009780), Otsuka
+Minamimizo-cho 1-9, Yamashina-ku, Kyoto 607-8131, Japan ("Raiden Numerics").
+By installing, copying or using the Software you agree to this License. If
+you do not agree, do not install or use the Software.
+
+1. Definitions
+
+"Software" means the mufem (Community) packages distributed by Raiden Numerics,
+including the package "mufem" on the Python Package Index, its compiled
+libraries and Python modules, together with any updates provided under this
+License, and any copies of them, however obtained. Material that Raiden
+Numerics publishes under another license, such as the mufem documentation and
+the examples in the public mufem GitHub repository, is not covered by this
+License.
+
+"you" means the individual or the legal entity installing or using the
+Software. If you use the Software for a legal entity, such as your employer,
+this License applies to that entity.
+
+"Consumer" means an individual who uses the Software outside of any business,
+trade or profession.
+
+"Output" means the results you produce with the Software, such as meshes,
+fields, plots, reports and data.
+
+2. License Grant
+
+Raiden Numerics grants you a worldwide, perpetual (subject to Section 11),
+non-exclusive, non-transferable, royalty-free license to install and use the
+Software on any number of computers, for any purpose, including commercial,
+academic, educational and consulting work, subject to the terms of this
+License.
+
+3. Your Output
+
+Raiden Numerics claims no rights in your Output. You may use, publish and
+sell your Output without restriction, including simulation results and
+performance benchmarks of the Software.
+
+If you publish results obtained with the Software, we appreciate, but do not
+require, a citation of mufem as given in its documentation.
+
+4. Redistribution
+
+You may redistribute copies of the Software, including in container images,
+virtual machine images, continuous-integration environments, and bundled with
+or as a dependency of your own software products, provided that:
+
+  (a) the Software is not modified, except for changes needed only to package
+      or install it (such as adjusting library search paths) that do not
+      change its functionality;
+  (b) this License and the third-party notices shipped with the Software are
+      included and not altered;
+  (c) you do not charge a fee for the Software itself (you may charge for your
+      own products and services that include it); and
+  (d) you do not state or imply that Raiden Numerics endorses you or your
+      products.
+
+Each recipient of a copy receives this License directly from Raiden Numerics.
+If you offer warranties, support or other obligations for the Software, you
+do so solely on your own behalf and not on behalf of Raiden Numerics.
+
+5. Restrictions
+
+You may not:
+
+  (a) modify, decompile, disassemble or reverse engineer the Software, except
+      (i)   for changes allowed in Section 4(a);
+      (ii)  to the extent that applicable law expressly permits it despite
+            this restriction; or
+      (iii) for a third-party component licensed under the GNU Lesser General
+            Public License, to modify the Software for your own use with a
+            modified version of that component and to reverse engineer it
+            for debugging such modifications;
+  (b) remove or alter any copyright, trademark or license notices in the
+      Software;
+  (c) circumvent, disable or interfere with any technical limitation of the
+      Software, including limits that distinguish the Software from other
+      editions of mufem;
+  (d) sublicense, rent or lease the Software, except as allowed in Section 4;
+  (e) use the Software in violation of applicable export control or sanctions
+      laws.
+
+6. Third-Party Components
+
+The Software contains third-party open-source components. Each is licensed
+under its own terms, which are reproduced in the file THIRD_PARTY_NOTICES.txt
+shipped with the Software. For those components, their licenses take
+precedence over this License, and nothing in this License restricts rights
+those licenses grant you.
+
+7. Data Collection
+
+The Software does not collect or transmit any data about you, your computers
+or your use of the Software.
+
+8. Ownership
+
+The Software is licensed, not sold. Raiden Numerics and its licensors retain
+all rights, title and interest in the Software. All rights not expressly
+granted in this License are reserved. "mufem" and "Raiden Numerics" are
+trademarks of Raiden Numerics; this License grants no trademark rights beyond
+truthfully naming the Software.
+
+9. Feedback
+
+If you give Raiden Numerics suggestions, ideas, bug reports, code or other
+feedback about the Software, you grant Raiden Numerics a perpetual,
+irrevocable, worldwide, royalty-free license, with the right to sublicense,
+to use, reproduce, modify, distribute and otherwise exploit that feedback for
+any purpose, without obligation to you.
+
+10. Updates and Support
+
+Raiden Numerics may, but is not obliged to, provide updates, fixes or support,
+including answers in public forums or issue trackers. New versions of the
+Software may be distributed under an updated License; versions you have
+already received remain under the License they were distributed with.
+
+Raiden Numerics may discontinue the development, support or distribution of
+the Software at any time, without notice and without liability.
+
+11. Termination
+
+This License terminates automatically if you breach it. If you cure the
+breach within 30 days after you become aware of it or receive notice of it
+from Raiden Numerics, whichever is earlier, this License is reinstated as if
+it had not terminated. On termination you must stop using the Software and
+delete all copies in your possession. Termination does not affect the
+licenses of recipients who received copies from you under Section 4 and
+comply with this License. Sections 3, 8, 9 and 12 to 17 survive termination.
+
+Licenses granted before Raiden Numerics ceases to exist or to distribute the
+Software remain in effect, subject to the terms of this License.
+
+12. No Warranty
+
+EXCEPT AS STATED IN SECTION 7, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT. RAIDEN NUMERICS DOES NOT WARRANT THAT THE SOFTWARE IS FREE
+OF ERRORS, THAT THE OUTPUT IS CORRECT, ACCURATE OR COMPLETE, OR THAT THE
+SOFTWARE WILL NOT DAMAGE OR DELETE DATA OR HARM COMPUTERS OR OTHER EQUIPMENT.
+YOU ARE RESPONSIBLE FOR VERIFYING THE OUTPUT BEFORE RELYING ON IT, IN
+PARTICULAR FOR SAFETY-CRITICAL DESIGN DECISIONS, AND FOR BACKING UP YOUR DATA.
+
+13. Safety-Critical Use
+
+The Software is not designed, tested or certified for the design,
+verification or operation of systems whose failure could lead to death,
+personal injury, or severe property or environmental damage, such as nuclear
+facilities, aircraft, vehicles, medical devices, life-support systems or
+weapons systems. If you use the Software or its Output for such systems, you
+do so at your own risk, and you alone are responsible for validating the
+Output and for meeting the applicable standards and regulations.
+
+14. Limitation of Liability
+
+  (a) IF YOU ARE NOT A CONSUMER: RAIDEN NUMERICS, ITS REPRESENTATIVES,
+      EMPLOYEES AND LICENSORS ARE NOT LIABLE FOR ANY DAMAGES ARISING OUT OF OR
+      IN CONNECTION WITH THE SOFTWARE OR THIS LICENSE, WHETHER IN CONTRACT,
+      TORT OR OTHERWISE, INCLUDING DAMAGES CAUSED BY INCORRECT OUTPUT, LOSS OR
+      CORRUPTION OF DATA, DAMAGE TO COMPUTERS OR OTHER EQUIPMENT, BUSINESS
+      INTERRUPTION, LOSS OF PROFITS, REVENUE OR BUSINESS, AND ANY INDIRECT,
+      INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, EVEN IF THEY
+      HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+  (b) IF YOU ARE A CONSUMER, OR WHERE SECTION 14(a) IS NOT ENFORCEABLE: THE
+      TOTAL LIABILITY OF RAIDEN NUMERICS, ITS REPRESENTATIVES, EMPLOYEES AND
+      LICENSORS FOR DAMAGES CAUSED BY THEIR SLIGHT NEGLIGENCE (NEGLIGENCE
+      OTHER THAN GROSS NEGLIGENCE), WHETHER IN CONTRACT, TORT OR OTHERWISE,
+      SHALL NOT EXCEED JPY 1,000 IN TOTAL.
+  (c) SECTIONS 14(a) AND 14(b) DO NOT APPLY TO DAMAGES CAUSED BY THE INTENT OR
+      GROSS NEGLIGENCE OF RAIDEN NUMERICS, ITS REPRESENTATIVES OR EMPLOYEES,
+      OR TO LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER MANDATORY LAW,
+      SUCH AS LIABILITY FOR INJURY TO LIFE, BODY OR HEALTH OR UNDER PRODUCT
+      LIABILITY LAW.
+
+15. Indemnification
+
+Unless you are a Consumer, you will defend, indemnify and hold harmless
+Raiden Numerics, its representatives, employees and licensors against all
+third-party claims, and the resulting damages, costs and expenses (including
+reasonable attorneys' fees), arising out of (a) your products or services
+that use or include the Software or its Output, including systems described
+in Section 13, or (b) your breach of this License. This Section does not
+apply to the extent a claim alleges that the Software as provided by Raiden
+Numerics infringes third-party rights or is defective, or results from the
+intent or gross negligence of Raiden Numerics, its representatives or
+employees.
+
+16. Governing Law
+
+This License is governed by the laws of Japan, excluding its conflict-of-law
+rules and the United Nations Convention on Contracts for the International
+Sale of Goods. The Kyoto District Court has exclusive jurisdiction of first
+instance, to the extent permitted by applicable law. If you are a Consumer,
+you may also bring proceedings in the courts of your country of residence.
+
+17. General
+
+This License is the entire agreement between you and Raiden Numerics about the
+Software and supersedes any prior agreements about it, unless you and Raiden
+Numerics have signed a separate written agreement covering the Software,
+which then prevails. Raiden Numerics may assign or transfer this License, in
+whole or in part, including to an affiliate or to a successor by merger,
+reorganization or sale of its business; you may not assign or transfer it.
+If any provision is held unenforceable, the remaining provisions stay in
+effect. If this License is translated, the English version prevails.
+
+Contact: info@raiden-numerics.com

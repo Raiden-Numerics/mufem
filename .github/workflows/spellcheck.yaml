@@ -1,0 +1,27 @@
+name: Spellcheck Markdown Files
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+  push:
+    branches:
+      - main
+
+jobs:
+  spellcheck:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install codespell
+        run: pip install codespell
+
+      - name: Run codespell recursively on Markdown files
+        run: codespell --ignore-words .dict.txt --ignore-regex "\\w+" --skip="./.git" --quiet-level=2 -- $(find . -type f -name "*.md")
+
