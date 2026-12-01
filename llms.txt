@@ -92,8 +92,11 @@ Results and windows:
     (`General.ScaleX/Y/Z`) and the rotation of the example: without them, the view stays empty,
     the part is tiny, or it is seen flat from one axis. When the user asks to see the geometry,
     open this mesh window before any solve; a field plot does not replace it.
-  - Fields: `mesh.plot(...)` in PyVista. Show the field on the full geometry. Add a slice or
-    a clip only when the user asks for the inside. Give the color bar a title with the unit
+  - Fields: `mesh.plot(...)` in PyVista. Show the field on the full geometry of all volumes.
+    When the parts the user asked about are inside other volumes (layers of a sphere, a coil in
+    air), the outer surface hides them and their field: cut the model as in the mesh view, for
+    example `mesh.clip(normal="y")` (cuts through the center of the model), and show the field
+    on the cut. Give the color bar a title with the unit
     (`scalar_bar_args={"title": "Electric Potential [V]"}`). Curves: `plt.show()` in
     matplotlib, with axis labels and units.
   - To show probe values, write them to a CSV file in the case script. Read this file in the
