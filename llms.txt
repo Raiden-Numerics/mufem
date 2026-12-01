@@ -1,0 +1,216 @@
+# mufem
+
+> mufem is a Python finite-element library (built on MFEM) for electromagnetic,
+> thermal, and structural simulation. Simulations are written as Python scripts;
+> geometry/meshing use gmsh or netgen. Reports give the results in Python;
+> PyVista, ParaView or mufem-Scenes show the exported fields. There is no GUI.
+
+If you are an AI agent setting up a simulation: [install](#install) mufem, read the framework
+and model pages below for the physics you need, follow the [Rules](#rules), and
+copy the closest runnable case from the [Cases](#cases). Markers bind to mesh
+region names, so construct them only after a mesh is loaded. Confirm exact
+constructor arguments by introspecting the installed package.
+
+## Install
+
+mufem needs a virtual environment: outside one, `pymufem` does not find the Python interpreter.
+If the user already has one, install into it; otherwise create one. The name `.venv` below is
+only an example.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install mufem                                     # Professional (MPI): pip install mufem-mpi
+pip install gmsh pyvista matplotlib                   # not installed with mufem; Netgen: netgen-mesher
+```
+
+Run `pymufem` and `python` from this environment.
+
+## Start here
+
+- [Installation](https://raiden-numerics.github.io/mufem-doc/getting_started/installation.html): supported platforms; `pip install mufem` on Linux, Windows and macOS (Windows and macOS in beta).
+- [Worked Examples](https://raiden-numerics.github.io/mufem-doc/getting_started/examples.html): cases explained step by step in the documentation; sources under [Cases](#cases).
+- [Capabilities](https://raiden-numerics.github.io/mufem-doc/getting_started/capabilities.html): what physics and features are supported.
+
+## Cases
+
+- [Examples](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/Examples/README.md): walkthroughs of complete sessions, including with an AI coding assistant.
+- [Validations](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/Validations/README.md): runnable cases by model, each checked against published, measured or analytical reference values; the closest starting point for a new case.
+- [Case Studies](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/CaseStudies/README.md): complete engineering problems.
+
+## Framework
+
+- [Simulation](https://raiden-numerics.github.io/mufem-doc/framework/simulation.html): the top-level object, lifecycle, and accessors.
+- [Runners](https://raiden-numerics.github.io/mufem-doc/framework/runners.html): steady and unsteady drivers that advance the solution.
+- [Mesh](https://raiden-numerics.github.io/mufem-doc/framework/mesh.html): loading, scaling, and querying meshes.
+- [Markers](https://raiden-numerics.github.io/mufem-doc/framework/markers.html): the `@ Vol` / `@ Bnd` / `@ Interface` syntax that binds physics, materials, and conditions to mesh regions.
+- [Models](https://raiden-numerics.github.io/mufem-doc/framework/models.html): how physics models are added and managed.
+- [Coefficients](https://raiden-numerics.github.io/mufem-doc/framework/coefficients.html): coefficient functions used as model inputs.
+- [Property Methods](https://raiden-numerics.github.io/mufem-doc/framework/property_methods.html): material properties as constants, temperature functions, tables, expressions and tensors.
+- [Reports and Monitors](https://raiden-numerics.github.io/mufem-doc/framework/reports_and_monitors.html): values at points and along lines, integrals, and run-time metrics.
+- [Visualization](https://raiden-numerics.github.io/mufem-doc/framework/visualization.html): exporting fields to VTK files and showing them in PyVista, ParaView or mufem-Scenes.
+
+## Models: Electromagnetics
+
+- [Overview](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/overview.html): the electromagnetic model family.
+- [Electrostatics](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/electrostatics/model.html): static electric fields; includes the exact coefficient/field names.
+- [Time-Domain Magnetic](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_domain_magnetic/model.html): static (with a `SteadyRunner`) and transient magnetics: DC coils, permanent magnets, eddy currents, saturation.
+- [Time-Harmonic Magnetic](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_harmonic_magnetic/model.html): frequency-domain magnetics.
+- [Time-Harmonic Maxwell](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_harmonic_maxwell/model.html): full-wave Maxwell.
+- [Excitation Coil](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/excitation_coil/model.html): coil current, voltage and SPICE-circuit excitation, stranded, litz wire, foil winding and solid coils, coil reports.
+- [Core Loss](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/core_loss/model.html): iron (core) losses of a coupled magnetic model: Steinmetz and Bertotti (hysteresis, classical and excess loss), each in the frequency and the time domain; heat source for a thermal model.
+- [Superconductor](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/modules/superconductor/overview.html), [Lamination](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/modules/lamination/overview.html): material modules for the magnetic models.
+
+## Models: Mechanical
+
+- [Solid Mechanics](https://raiden-numerics.github.io/mufem-doc/models/mechanical/solid_mechanics/model.html): linear elastic stress/displacement.
+- [Solid Temperature](https://raiden-numerics.github.io/mufem-doc/models/mechanical/solid_temperature/model.html): heat transfer in solids.
+
+## Models: Service
+
+- [Partition](https://raiden-numerics.github.io/mufem-doc/models/service/partition/partition_model.html): MPI load balancing.
+- [Refinement](https://raiden-numerics.github.io/mufem-doc/models/service/refinement/refinement_model.html): adaptive mesh refinement.
+- [Rigid Body Motion](https://raiden-numerics.github.io/mufem-doc/models/service/motion/rigid_body_motion_model.html): rotating, oscillating and force-driven (dynamic) parts, and mesh motion.
+
+## Rules
+
+These rules prevent common errors:
+
+- Construct markers such as `"Cube" @ mufem.Vol` after `mufem.Simulation.New(...)` has
+  loaded the mesh.
+- Add every model to the simulation with `sim.get_model_manager().add_model(model)`.
+  Constructing a model does not add it.
+- Models initialize on `sim.initialize()` or `sim.run()`, not when you add them.
+- Set the log level with `mufem.Simulation.New(..., verbosity_level=mufem.Verbosity.WARNING)`.
+  There is no `print_only_warnings` argument.
+- On Linux, run a case with `pymufem [N] case.py`: N MPI processes with a Professional package (`mufem-mpi`), N OpenMP threads with `mufem`.
+  On Windows and macOS, run it with `python case.py`; set `OMP_NUM_THREADS` for threads.
+  Send the output also to a log file in a `logs/` folder. Create the folder first, for example
+  `mkdir -p logs && pymufem case.py 2>&1 | tee logs/case.log`. Tell the user where the full
+  solver output is.
+- Use `order=2` in the electromagnetic models for results that you show or compare.
+  With the default `order=1`, the solved field is linear in each element. Its gradient or curl
+  is then constant in each element, for example E = −∇φ in Electrostatics and B = curl A in
+  the magnetic models.
+- Give every volume of a model a material, also the air, for example
+  `ElectrostaticMaterial("Air", "Air" @ mufem.Vol)`. A volume without a material stops the run
+  ("no material is assigned"). A material without a permittivity or permeability takes the
+  vacuum value.
+- Set a runner before `sim.run()`, for a static case `sim.set_runner(mufem.SteadyRunner(total_iterations=1))`.
+  Without a runner, `sim.run()` stops with "No runner specified".
+- Static magnetic fields (DC coils, permanent magnets): use the Time-Domain Magnetic model with a
+  `SteadyRunner`; it then solves magnetostatics. The Time-Harmonic Magnetic model is for AC
+  fields; its complex fields have the suffixes `-Real` and `-Imag`.
+- Curved surfaces (spheres, cylinders, rings): write a second-order mesh. After each
+  `gmsh.model.mesh.generate(3)`, call `gmsh.model.mesh.setOrder(2)` and
+  `gmsh.model.mesh.optimize("HighOrder")`. With Netgen, call `mesh.SecondOrder()` after
+  `GenerateMesh()` and write the mesh with `mesh.Export(path, "Gmsh2 Format")`. mufem rejects
+  its version line `2.000000 0 8`: change it to `2.2 0 8`. The file has no physical names, so
+  markers by name fail: add a `$PhysicalNames` section after `$EndMeshFormat`: the number of
+  names, then one line per name with the dimension, the tag and the name in double quotes. A
+  volume has the tag 100000 + domain number, a surface its surface number:
+
+  ```text
+  $PhysicalNames
+  3
+  3 100001 "Ball"
+  3 100002 "Air"
+  2 1 "Outer"
+  $EndPhysicalNames
+  ```
+
+  `order=2` in a model sets the order of the solution, not of the mesh: with a first-order mesh,
+  curved surfaces are flat facets, and results that depend on them change.
+
+Results and windows:
+
+- Get numbers from reports after `sim.run()`. Use `mufem.VolumeIntegralReport` for integrals,
+  `mufem.ProbeReport.SinglePoint(name, cff_name, x, y, z)` for one point, and
+  `mufem.ProbeReport.Line(name, cff_name, start, end, number_points)` for values along a line.
+  `evaluate_all()` gives `(point, value)` pairs. Do not parse the VTK files for this.
+- When the user asks to see a mesh or a result, open an interactive window, also when your chat
+  can show images: the user wants to rotate, zoom and inspect it. You can show a PNG in the chat
+  in addition. Write one script for each window, so that the user can run it again. Start it in
+  the background, so that the chat stays free: send the output to a log file and end the
+  command with `&`, for example `python show_mesh.py > logs/show_mesh.log 2>&1 &` (create
+  `logs/` first; on Windows:
+  `Start-Process python show_mesh.py -RedirectStandardOutput logs/show_mesh.log -RedirectStandardError logs/show_mesh.err.log`).
+  Do not use the background mode of your tool for windows. Read the log once after a few
+  seconds for errors. Do not search for the window with `xwininfo` or `pgrep`.
+  The window stays open until the user closes it. Do not wait for it, and do not open it again
+  unless the user asks. A window script that ends without an error means that the user closed
+  the window.
+  - Mesh: `gmsh.initialize()`, `gmsh.open("mesh.msh")`, `gmsh.fltk.run()`. Do not call
+    `gmsh.fltk.run()` in the script that makes the mesh. Before `gmsh.fltk.run()`, set a view
+    that shows the geometry the user asked for: copy the mesh view example below and change only
+    the file name, `hide` and `clip` (for parts far from the center of the model, also lower the
+    factor 0.8 in the line `scale = ...`: the zoom is about the center of the full model). Every
+    part the user asked about must be visible: hide an air region around the parts (`hide`), and
+    cut the model (`clip = True`) for parts inside other volumes that the user also wants to
+    see, such as layers. Keep the volume elements (`Mesh.VolumeFaces`), the zoom
+    (`General.ScaleX/Y/Z`) and the rotation of the example: without them, the view stays empty,
+    the part is tiny, or it is seen flat from one axis. When the user asks to see the geometry,
+    open this mesh window before any solve; a field plot does not replace it.
+  - Fields: `mesh.plot(...)` in PyVista. Show the field on the full geometry of all volumes.
+    When the parts the user asked about are inside other volumes (layers of a sphere, a coil in
+    air), the outer surface hides them and their field: cut the model as in the mesh view, for
+    example `mesh.clip(normal="y")` (cuts through the center of the model), and show the field
+    on the cut. For a single volume, show the field on its surface. When you cut the model,
+    show the cut and, if needed, the outline of the model (`mesh.outline()`), not the element
+    edges. Give the color bar a title with the unit
+    (`scalar_bar_args={"title": "Electric Potential [V]"}`). Curves: `plt.show()` in
+    matplotlib, with axis labels and units.
+  - To show probe values, write them to a CSV file in the case script. Read this file in the
+    window script. Do not solve the case again.
+  - If there is no display (on Linux, `DISPLAY` and `WAYLAND_DISPLAY` are not set), save a PNG
+    file and tell the user its path. The Gmsh image of a mesh also needs a display: without
+    one, give the user the command that opens the mesh window (`python show_mesh.py`).
+- `pyvista.read()` cannot read `Output.vtpc.series` or `Output.vtkhdf` (for VTKHDF, refer to
+  the Visualization page). With the default format, read
+  `<output directory>/field_<k>/field_<k>.pvd`: a MultiBlock with the last output step of volume k.
+  Use `.combine()` to get one mesh. `field_<k>/Cycle<n>/data.pvtu` contains output step n.
+  `Output_<n>.vtpc` gives the volume name of each folder. Do not read the `proc*.vtu` files.
+
+Mesh view example (Gmsh). `hide` hides the volumes and surfaces with these physical names, for
+example the air around a coil; the view zooms to the other volumes. `clip = True` cuts the model
+at y = 0 for parts inside other volumes, such as layers around a sphere:
+
+```python
+import gmsh
+
+hide = ["Air", "Outer"]  # physical group names; [] shows all
+clip = False  # True: cut the model at y = 0 to show the volumes inside
+
+gmsh.initialize()
+gmsh.open("coil.msh")
+shown = []
+for dim, tag in gmsh.model.getPhysicalGroups():
+    entities = [(dim, e) for e in gmsh.model.getEntitiesForPhysicalGroup(dim, tag)]
+    if gmsh.model.getPhysicalName(dim, tag) in hide:
+        gmsh.model.setVisibility(entities, False)
+    elif dim == 3:
+        shown += entities
+gmsh.option.setNumber("Mesh.VolumeFaces", 1)
+gmsh.option.setNumber("Mesh.ColorCarousel", 2)  # one color per physical group
+if shown:
+    boxes = [gmsh.model.getBoundingBox(d, t) for d, t in shown]
+    size = max(max(b[i + 3] for b in boxes) - min(b[i] for b in boxes) for i in range(3))
+    full = gmsh.model.getBoundingBox(-1, -1)
+    scale = 0.8 * max(full[i + 3] - full[i] for i in range(3)) / size
+    for axis in "XYZ":
+        gmsh.option.setNumber(f"General.Scale{axis}", scale)
+if clip:
+    for k, v in zip("ABCD", (0, 1, 0, 0)):  # keep y >= 0
+        gmsh.option.setNumber(f"General.Clip0{k}", v)
+    gmsh.option.setNumber("Mesh.Clip", 1)
+gmsh.option.setNumber("General.Trackball", 0)
+gmsh.option.setNumber("General.RotationX", -60)
+gmsh.option.setNumber("General.RotationZ", -30)
+gmsh.fltk.run()
+gmsh.finalize()
+```
+
+## Optional
+
+- [Theory Overview](https://raiden-numerics.github.io/mufem-doc/theory/overview.html): finite-element background (not required to run simulations).
+- [Licensing](https://raiden-numerics.github.io/mufem-doc/getting_started/licensing.html): terms and tiers.
+- [Acknowledgements](https://raiden-numerics.github.io/mufem-doc/getting_started/acknowledgements.html): third-party libraries and their licenses.

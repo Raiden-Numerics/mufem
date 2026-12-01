@@ -5,6 +5,11 @@ on:
     branches:
       - main
   pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
 
 jobs:
   link-check:
@@ -27,6 +32,8 @@ jobs:
             --retry-wait-time 2
             --require-https
             --accept '200..=299,403,405'
+            --exclude 'https://github\.com/user-attachments/'
             --remap 'https://github\.com/Raiden-Numerics/mufem/blob/main/ file://${{ github.workspace }}/'
             --remap 'https://raw\.githubusercontent\.com/Raiden-Numerics/mufem/main/ file://${{ github.workspace }}/'
             './**/*.md'
+            './llms.txt'

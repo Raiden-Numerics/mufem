@@ -13,6 +13,13 @@ and a collection of validation cases and case studies. For platform-specific set
 [Installation guide](https://raiden-numerics.github.io/mufem-doc/getting_started/installation.html), and for
 the full API reference see the [mufem documentation](https://raiden-numerics.github.io/mufem-doc/index.html).
 
+To get started, copy the line below into your AI coding assistant and describe your problem
+(see the [AI assistant examples](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant)):
+
+```text
+Read https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt to understand how to install and interact with mufem.
+```
+
 For questions or support, please [open an issue](https://github.com/Raiden-Numerics/mufem/issues/new/choose)
 or contact us at [info@raiden-numerics.com](mailto:info@raiden-numerics.com).
 
