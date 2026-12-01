@@ -5,11 +5,25 @@
 > geometry/meshing use gmsh or netgen. Reports give the results in Python;
 > PyVista, ParaView or mufem-Scenes show the exported fields. There is no GUI.
 
-If you are an AI agent setting up a simulation: install mufem, read the framework
+If you are an AI agent setting up a simulation: [install](#install) mufem, read the framework
 and model pages below for the physics you need, follow the [Rules](#rules), and
 copy the closest runnable case from the [Cases](#cases). Markers bind to mesh
 region names, so construct them only after a mesh is loaded. Confirm exact
 constructor arguments by introspecting the installed package.
+
+## Install
+
+mufem needs a virtual environment: outside one, `pymufem` does not find the Python interpreter.
+If the user already has one, install into it; otherwise create one. The name `.venv` below is
+only an example.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install mufem                                     # Professional (MPI): pip install mufem-mpi
+pip install gmsh pyvista matplotlib                   # not installed with mufem; Netgen: netgen-mesher
+```
+
+Run `pymufem` and `python` from this environment.
 
 ## Start here
 
@@ -61,10 +75,6 @@ constructor arguments by introspecting the installed package.
 
 These rules prevent common errors:
 
-- Install mufem in a virtual environment (`python3 -m venv .venv`), and run `pymufem` from it.
-  Outside a virtual environment, `pymufem` does not find the Python interpreter.
-- `pip install mufem` does not install gmsh, PyVista or matplotlib.
-  Install them with `pip install gmsh pyvista matplotlib`. For Netgen, run `pip install netgen-mesher`.
 - Construct markers such as `"Cube" @ mufem.Vol` after `mufem.Simulation.New(...)` has
   loaded the mesh.
 - Add every model to the simulation with `sim.get_model_manager().add_model(model)`.
