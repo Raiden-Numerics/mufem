@@ -14,7 +14,7 @@ and a collection of validation cases and case studies. For platform-specific set
 the full API reference see the [mufem documentation](https://raiden-numerics.github.io/mufem-doc/index.html).
 
 To get started, copy the line below into your AI coding assistant and describe your problem
-(see [Set up an AI assistant](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/ai_assistant.md)):
+(see the [AI assistant examples](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant)):
 
 ```text
 Read https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt to understand how to install and interact with mufem.

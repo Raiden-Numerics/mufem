@@ -15,6 +15,8 @@ constructor arguments by introspecting the installed package.
 
 Rules that often cause errors:
 
+- Install mufem in a virtual environment (`python3 -m venv .venv`), and run `pymufem` from it.
+  Outside a virtual environment, `pymufem` does not find the Python interpreter.
 - `pip install mufem` does not install gmsh, PyVista or matplotlib.
   Install them with `pip install gmsh pyvista matplotlib`. For Netgen, run `pip install netgen-mesher`.
 - Construct markers such as `"Cube" @ mufem.Vol` after `mufem.Simulation.New(...)` has
@@ -96,7 +98,9 @@ Results and windows:
     When the parts the user asked about are inside other volumes (layers of a sphere, a coil in
     air), the outer surface hides them and their field: cut the model as in the mesh view, for
     example `mesh.clip(normal="y")` (cuts through the center of the model), and show the field
-    on the cut. Give the color bar a title with the unit
+    on the cut. For a single volume, show the field on its surface. When you cut the model,
+    show the cut and, if needed, the outline of the model (`mesh.outline()`), not the element
+    edges. Give the color bar a title with the unit
     (`scalar_bar_args={"title": "Electric Potential [V]"}`). Curves: `plt.show()` in
     matplotlib, with axis labels and units.
   - To show probe values, write them to a CSV file in the case script. Read this file in the
@@ -154,7 +158,7 @@ gmsh.finalize()
 - [Installation](https://raiden-numerics.github.io/mufem-doc/getting_started/installation.html): supported platforms; `pip install mufem` on Linux, Windows and macOS (Windows and macOS in beta).
 - [Examples](https://raiden-numerics.github.io/mufem-doc/getting_started/examples.html): worked cases; full sources at github.com/Raiden-Numerics/mufem.
 - [Capabilities](https://raiden-numerics.github.io/mufem-doc/getting_started/capabilities.html): what physics and features are supported.
-- [AI Assistant](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/ai_assistant.md): how to set up and run a case with an AI coding assistant.
+- [AI Assistant](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant): how to set up and run a case with an AI coding assistant.
 
 ## Framework
 
