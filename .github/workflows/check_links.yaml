@@ -32,6 +32,7 @@ jobs:
             --retry-wait-time 2
             --require-https
             --accept '200..=299,403,405'
+            --exclude 'https://github\.com/user-attachments/'
             --remap 'https://github\.com/Raiden-Numerics/mufem/blob/main/ file://${{ github.workspace }}/'
             --remap 'https://raw\.githubusercontent\.com/Raiden-Numerics/mufem/main/ file://${{ github.workspace }}/'
             './**/*.md'
