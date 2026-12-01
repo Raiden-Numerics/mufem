@@ -34,7 +34,6 @@ To get started, copy the line below into your AI coding assistant and describe y
 Read the full text of https://raiden-numerics.github.io/mufem/llms.txt, not a summary, and follow it to install mufem and set up my simulation.
 ```
 
-
 ### Why mufem
 
 <table>
