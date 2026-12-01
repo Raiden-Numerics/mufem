@@ -11,8 +11,8 @@ build/
 Validations/Electromagnetics/Ren_2014_MEMS_Comb_Drive/geometry_xshift=*
 temp/
 
-# Output of the quick example of the README
-QuickExample/ChargedCubeOutput/
+# Output of the quick start example
+Examples/Quick_Start_Charged_Cube/ChargedCubeOutput/
 
-# Geometry export of the quick example (written by setup.py)
-QuickExample/cube.step
+# Geometry export of the quick start example (written by setup.py)
+Examples/Quick_Start_Charged_Cube/cube.step
