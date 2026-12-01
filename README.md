@@ -13,13 +13,6 @@ and a collection of validation cases and case studies. For platform-specific set
 [Installation guide](https://raiden-numerics.github.io/mufem-doc/getting_started/installation.html), and for
 the full API reference see the [mufem documentation](https://raiden-numerics.github.io/mufem-doc/index.html).
 
-To get started, copy the line below into your AI coding assistant and describe your problem
-(see the [AI assistant examples](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant)):
-
-```text
-Read https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt to understand how to install and interact with mufem.
-```
-
 For questions or support, please [open an issue](https://github.com/Raiden-Numerics/mufem/issues/new/choose)
 or contact us at [info@raiden-numerics.com](mailto:info@raiden-numerics.com).
 
@@ -33,6 +26,14 @@ https://github.com/user-attachments/assets/50112394-3092-4bda-8332-ef08e0b85296
 This 8-minute introduction covers what mufem is and what API first and AI ready mean, walks through the
 [QuickExample](https://github.com/Raiden-Numerics/mufem/blob/main/QuickExample/README.md) from the gmsh
 geometry to post-processing in PyVista and ParaView, and ends with the validation cases and case studies.
+
+To get started, copy the line below into your AI coding assistant and describe your problem
+(see the [AI assistant examples](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant)):
+
+```text
+Read the full text of https://raiden-numerics.github.io/mufem/llms.txt, not a summary, and follow it to install mufem and set up my simulation.
+```
+
 
 ### Why mufem
 
