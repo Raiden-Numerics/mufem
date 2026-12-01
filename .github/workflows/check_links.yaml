@@ -30,3 +30,4 @@ jobs:
             --remap 'https://github\.com/Raiden-Numerics/mufem/blob/main/ file://${{ github.workspace }}/'
             --remap 'https://raw\.githubusercontent\.com/Raiden-Numerics/mufem/main/ file://${{ github.workspace }}/'
             './**/*.md'
+            './llms.txt'
