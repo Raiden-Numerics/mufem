@@ -35,5 +35,6 @@ jobs:
             --exclude 'https://github\.com/user-attachments/'
             --remap 'https://github\.com/Raiden-Numerics/mufem/blob/main/ file://${{ github.workspace }}/'
             --remap 'https://raw\.githubusercontent\.com/Raiden-Numerics/mufem/main/ file://${{ github.workspace }}/'
+            --remap 'https://raiden-numerics\.github\.io/mufem/llms\.txt file://${{ github.workspace }}/llms.txt'
             './**/*.md'
             './llms.txt'

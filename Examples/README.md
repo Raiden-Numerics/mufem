@@ -3,6 +3,19 @@
 This page lists the examples of mufem. Each example shows a way to work with mufem, from the setup
 to a checked result.
 
+## Getting Started
+
+<table>
+<tr>
+<td valign="top">
+<strong><a href="Quick_Start_Charged_Cube/README.md">Quick Start: Charged Cube</a></strong><br>
+The electrostatic field in a 10 cm cube of air with 1 V across it, in two short scripts: one builds
+and meshes the cube with gmsh, the other solves it and prints the stored energy, which agrees with
+the formula for a uniform field. The introduction video in the main README walks through it.
+</td>
+</tr>
+</table>
+
 ## AI Assistant
 
 A mufem simulation is a plain Python script, so an AI coding assistant can write, run, and check it

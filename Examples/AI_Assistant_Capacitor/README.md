@@ -14,11 +14,11 @@ the same way.
 ## 1. Point the assistant to mufem
 
 ```text
-Read https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt to understand how to install and interact with mufem.
+Read https://raiden-numerics.github.io/mufem/llms.txt to understand how to install and interact with mufem.
 ```
 
 The assistant reads the
-[`llms.txt`](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt)
+[`llms.txt`](https://raiden-numerics.github.io/mufem/llms.txt)
 index and summarizes how to install mufem, how to run a case, and how a mufem
 script is built. It does not install anything yet:
 

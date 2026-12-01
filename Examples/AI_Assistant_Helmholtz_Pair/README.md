@@ -15,11 +15,11 @@ screenshots of the windows that the assistant opened.
 ## 1. Point the assistant to mufem
 
 ```text
-Read https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt to understand how to install and interact with mufem.
+Read https://raiden-numerics.github.io/mufem/llms.txt to understand how to install and interact with mufem.
 ```
 
 The assistant reads the
-[`llms.txt`](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/llms.txt)
+[`llms.txt`](https://raiden-numerics.github.io/mufem/llms.txt)
 index, summarizes how to install and use mufem, and asks what to simulate:
 
 > What would you like to simulate? I can set up the virtual environment and
