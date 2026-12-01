@@ -5,15 +5,61 @@
 > geometry/meshing use gmsh or netgen. Reports give the results in Python;
 > PyVista, ParaView or mufem-Scenes show the exported fields. There is no GUI.
 
-Documentation version: 0.8.63
-
 If you are an AI agent setting up a simulation: install mufem, read the framework
-and model pages below for the physics you need, and copy the closest runnable
-case from <https://github.com/Raiden-Numerics/mufem>. Markers bind to mesh
+and model pages below for the physics you need, follow the [Rules](#rules), and
+copy the closest runnable case from the [Cases](#cases). Markers bind to mesh
 region names, so construct them only after a mesh is loaded. Confirm exact
 constructor arguments by introspecting the installed package.
 
-Rules that often cause errors:
+## Start here
+
+- [Installation](https://raiden-numerics.github.io/mufem-doc/getting_started/installation.html): supported platforms; `pip install mufem` on Linux, Windows and macOS (Windows and macOS in beta).
+- [Worked Examples](https://raiden-numerics.github.io/mufem-doc/getting_started/examples.html): cases explained step by step in the documentation; sources under [Cases](#cases).
+- [Capabilities](https://raiden-numerics.github.io/mufem-doc/getting_started/capabilities.html): what physics and features are supported.
+
+## Cases
+
+- [Examples](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/Examples/README.md): walkthroughs of complete sessions, including with an AI coding assistant.
+- [Validations](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/Validations/README.md): runnable cases by model, each checked against published, measured or analytical reference values; the closest starting point for a new case.
+- [Case Studies](https://raw.githubusercontent.com/Raiden-Numerics/mufem/main/CaseStudies/README.md): complete engineering problems.
+
+## Framework
+
+- [Simulation](https://raiden-numerics.github.io/mufem-doc/framework/simulation.html): the top-level object, lifecycle, and accessors.
+- [Runners](https://raiden-numerics.github.io/mufem-doc/framework/runners.html): steady and unsteady drivers that advance the solution.
+- [Mesh](https://raiden-numerics.github.io/mufem-doc/framework/mesh.html): loading, scaling, and querying meshes.
+- [Markers](https://raiden-numerics.github.io/mufem-doc/framework/markers.html): the `@ Vol` / `@ Bnd` / `@ Interface` syntax that binds physics, materials, and conditions to mesh regions.
+- [Models](https://raiden-numerics.github.io/mufem-doc/framework/models.html): how physics models are added and managed.
+- [Coefficients](https://raiden-numerics.github.io/mufem-doc/framework/coefficients.html): coefficient functions used as model inputs.
+- [Property Methods](https://raiden-numerics.github.io/mufem-doc/framework/property_methods.html): material properties as constants, temperature functions, tables, expressions and tensors.
+- [Reports and Monitors](https://raiden-numerics.github.io/mufem-doc/framework/reports_and_monitors.html): values at points and along lines, integrals, and run-time metrics.
+- [Visualization](https://raiden-numerics.github.io/mufem-doc/framework/visualization.html): exporting fields to VTK files and showing them in PyVista, ParaView or mufem-Scenes.
+
+## Models: Electromagnetics
+
+- [Overview](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/overview.html): the electromagnetic model family.
+- [Electrostatics](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/electrostatics/model.html): static electric fields; includes the exact coefficient/field names.
+- [Time-Domain Magnetic](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_domain_magnetic/model.html): static (with a `SteadyRunner`) and transient magnetics: DC coils, permanent magnets, eddy currents, saturation.
+- [Time-Harmonic Magnetic](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_harmonic_magnetic/model.html): frequency-domain magnetics.
+- [Time-Harmonic Maxwell](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_harmonic_maxwell/model.html): full-wave Maxwell.
+- [Excitation Coil](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/excitation_coil/model.html): coil current, voltage and SPICE-circuit excitation, stranded, litz wire, foil winding and solid coils, coil reports.
+- [Core Loss](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/core_loss/model.html): iron (core) losses of a coupled magnetic model: Steinmetz and Bertotti (hysteresis, classical and excess loss), each in the frequency and the time domain; heat source for a thermal model.
+- [Superconductor](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/modules/superconductor/overview.html), [Lamination](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/modules/lamination/overview.html): material modules for the magnetic models.
+
+## Models: Mechanical
+
+- [Solid Mechanics](https://raiden-numerics.github.io/mufem-doc/models/mechanical/solid_mechanics/model.html): linear elastic stress/displacement.
+- [Solid Temperature](https://raiden-numerics.github.io/mufem-doc/models/mechanical/solid_temperature/model.html): heat transfer in solids.
+
+## Models: Service
+
+- [Partition](https://raiden-numerics.github.io/mufem-doc/models/service/partition/partition_model.html): MPI load balancing.
+- [Refinement](https://raiden-numerics.github.io/mufem-doc/models/service/refinement/refinement_model.html): adaptive mesh refinement.
+- [Rigid Body Motion](https://raiden-numerics.github.io/mufem-doc/models/service/motion/rigid_body_motion_model.html): rotating, oscillating and force-driven (dynamic) parts, and mesh motion.
+
+## Rules
+
+These rules prevent common errors:
 
 - Install mufem in a virtual environment (`python3 -m venv .venv`), and run `pymufem` from it.
   Outside a virtual environment, `pymufem` does not find the Python interpreter.
@@ -152,47 +198,6 @@ gmsh.option.setNumber("General.RotationZ", -30)
 gmsh.fltk.run()
 gmsh.finalize()
 ```
-
-## Start here
-
-- [Installation](https://raiden-numerics.github.io/mufem-doc/getting_started/installation.html): supported platforms; `pip install mufem` on Linux, Windows and macOS (Windows and macOS in beta).
-- [Examples](https://raiden-numerics.github.io/mufem-doc/getting_started/examples.html): worked cases; full sources at github.com/Raiden-Numerics/mufem.
-- [Capabilities](https://raiden-numerics.github.io/mufem-doc/getting_started/capabilities.html): what physics and features are supported.
-- [AI Assistant](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant): how to set up and run a case with an AI coding assistant.
-
-## Framework
-
-- [Simulation](https://raiden-numerics.github.io/mufem-doc/framework/simulation.html): the top-level object, lifecycle, and accessors.
-- [Runners](https://raiden-numerics.github.io/mufem-doc/framework/runners.html): steady and unsteady drivers that advance the solution.
-- [Mesh](https://raiden-numerics.github.io/mufem-doc/framework/mesh.html): loading, scaling, and querying meshes.
-- [Markers](https://raiden-numerics.github.io/mufem-doc/framework/markers.html): the `@ Vol` / `@ Bnd` / `@ Interface` syntax that binds physics, materials, and conditions to mesh regions.
-- [Models](https://raiden-numerics.github.io/mufem-doc/framework/models.html): how physics models are added and managed.
-- [Coefficients](https://raiden-numerics.github.io/mufem-doc/framework/coefficients.html): coefficient functions used as model inputs.
-- [Property Methods](https://raiden-numerics.github.io/mufem-doc/framework/property_methods.html): material properties as constants, temperature functions, tables, expressions and tensors.
-- [Reports and Monitors](https://raiden-numerics.github.io/mufem-doc/framework/reports_and_monitors.html): values at points and along lines, integrals, and run-time metrics.
-- [Visualization](https://raiden-numerics.github.io/mufem-doc/framework/visualization.html): exporting fields to VTK files and showing them in PyVista, ParaView or mufem-Scenes.
-
-## Models: Electromagnetics
-
-- [Overview](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/overview.html): the electromagnetic model family.
-- [Electrostatics](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/electrostatics/model.html): static electric fields; includes the exact coefficient/field names.
-- [Time-Domain Magnetic](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_domain_magnetic/model.html): transient magnetics.
-- [Time-Harmonic Magnetic](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_harmonic_magnetic/model.html): frequency-domain magnetics.
-- [Time-Harmonic Maxwell](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/time_harmonic_maxwell/model.html): full-wave Maxwell.
-- [Excitation Coil](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/excitation_coil/model.html): coil current, voltage and SPICE-circuit excitation, stranded, litz wire, foil winding and solid coils, coil reports.
-- [Core Loss](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/core_loss/model.html): iron (core) losses of a coupled magnetic model: Steinmetz and Bertotti (hysteresis, classical and excess loss), each in the frequency and the time domain; heat source for a thermal model.
-- [Superconductor](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/modules/superconductor/overview.html), [Lamination](https://raiden-numerics.github.io/mufem-doc/models/electromagnetics/modules/lamination/overview.html): material modules for the magnetic models.
-
-## Models: Mechanical
-
-- [Solid Mechanics](https://raiden-numerics.github.io/mufem-doc/models/mechanical/solid_mechanics/model.html): linear elastic stress/displacement.
-- [Solid Temperature](https://raiden-numerics.github.io/mufem-doc/models/mechanical/solid_temperature/model.html): heat transfer in solids.
-
-## Models: Service
-
-- [Partition](https://raiden-numerics.github.io/mufem-doc/models/service/partition/partition_model.html): MPI load balancing.
-- [Refinement](https://raiden-numerics.github.io/mufem-doc/models/service/refinement/refinement_model.html): adaptive mesh refinement.
-- [Rigid Body Motion](https://raiden-numerics.github.io/mufem-doc/models/service/motion/rigid_body_motion_model.html): rotating, oscillating and force-driven (dynamic) parts, and mesh motion.
 
 ## Optional
 

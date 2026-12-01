@@ -5,8 +5,8 @@ empty folder to a checked result. The user writes short, plain-language
 requests and does not write any code. The case is a parallel-plate capacitor:
 a 10 cm cube of air between two plates at 1 V and 0 V.
 
-The session was recorded with Claude Code (model Claude Sonnet) and mufem
-0.9.1. The requests are shown as typed; only the address of `llms.txt` is the
+The session was recorded with Claude Code (model Claude Sonnet).
+The requests are shown as typed; only the address of `llms.txt` is the
 public one. The replies of the assistant are shortened, and the figures are
 screenshots of the windows that the assistant opened. Other assistants work in
 the same way.
@@ -211,5 +211,4 @@ Analytic series capacitors [J]: 7.083350250240001e-13
 - An exact formula exists for this case, and the assistant compared the energy
   with it in both designs without being asked.
 
-For general advice on working with an AI assistant, refer to the
-[Examples](../README.md#ai-assistant) page.
+More walkthroughs are on the [Examples](../README.md#ai-assistant) page.

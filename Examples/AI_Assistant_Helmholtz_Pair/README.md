@@ -3,12 +3,12 @@
 This walkthrough shows a complete session with an AI coding assistant for a
 Helmholtz coil pair: two coaxial coils that make a uniform magnetic field
 between them, as used to calibrate magnetic sensors. Unlike the
-[capacitor walkthrough](Capacitor.md), the requests here are precise
+[capacitor walkthrough](../AI_Assistant_Capacitor/README.md), the requests here are precise
 engineering specifications: dimensions, region names, the boundary condition
 and the quantities to compare.
 
-The session was recorded with Claude Code (model Claude Sonnet) and mufem
-0.9.1. The requests are shown as typed; only the address of `llms.txt` is the
+The session was recorded with Claude Code (model Claude Sonnet).
+The requests are shown as typed; only the address of `llms.txt` is the
 public one. The replies of the assistant are shortened, and the figures are
 screenshots of the windows that the assistant opened.
 
@@ -179,5 +179,4 @@ unchanged:
   gradient within 0.13 %. It also named possible causes of the 0.65 %
   difference and said that it had not tested them.
 
-For general advice on working with an AI assistant, refer to the
-[Examples](../README.md#ai-assistant) page.
+More walkthroughs are on the [Examples](../README.md#ai-assistant) page.
