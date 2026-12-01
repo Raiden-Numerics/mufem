@@ -25,13 +25,14 @@ https://github.com/user-attachments/assets/50112394-3092-4bda-8332-ef08e0b85296
 
 This 8-minute introduction covers what mufem is and what API first and AI ready mean, walks through the
 [quick start example](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/Quick_Start_Charged_Cube/README.md) from the gmsh
-geometry to post-processing in PyVista and ParaView, and ends with the validation cases and case studies.
+geometry to post-processing in PyVista and ParaView, and ends with the [case studies](#case-studies) and
+[validation cases](#validations).
 
 To get started, copy the line below into your AI coding assistant and describe your problem
 (see the [AI assistant examples](https://github.com/Raiden-Numerics/mufem/blob/main/Examples/README.md#ai-assistant)):
 
 ```text
-Read the full text of https://raiden-numerics.github.io/mufem/llms.txt, not a summary, and follow it to install mufem and set up my simulation.
+Read the full text of https://raiden-numerics.github.io/mufem/llms.txt, not a summary, and follow it.
 ```
 
 ### Why mufem
