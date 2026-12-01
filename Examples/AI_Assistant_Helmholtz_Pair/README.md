@@ -82,10 +82,14 @@ sim.set_runner(mufem.SteadyRunner(total_iterations=1))
 
 mag = TimeDomainMagneticModel(order=2)
 sim.get_model_manager().add_model(mag)
-mag.add_materials([
-    TimeDomainMagneticGeneralMaterial("Air", "Air" @ Vol),
-    TimeDomainMagneticGeneralMaterial("Coils", ["CoilBottom", "CoilTop"] @ Vol, has_eddy_currents=False),
-])
+mag.add_materials(
+    [
+        TimeDomainMagneticGeneralMaterial("Air", "Air" @ Vol),
+        TimeDomainMagneticGeneralMaterial(
+            "Coils", ["CoilBottom", "CoilTop"] @ Vol, has_eddy_currents=False
+        ),
+    ]
+)
 # n.B = 0 on Outer
 mag.add_condition(TangentialMagneticFluxBoundaryCondition("Outer", "Outer" @ Bnd))
 
@@ -93,12 +97,16 @@ coils = ExcitationCoilModel()
 sim.get_model_manager().add_model(coils)
 Rm = 0.5 * (Ri + Ro)
 for name, z in (("CoilBottom", -zc), ("CoilTop", zc)):
-    coils.add_coil_specification(CoilSpecification(
-        name=name, marker=name @ Vol,
-        # point inside the ring on +x; direction +y => counterclockwise about +z
-        topology=CoilTopologyClosed(x=Rm, y=0, z=z, dx=0, dy=1, dz=0),
-        type=CoilTypeStranded(number_of_turns=N),
-        excitation=CoilExcitationCurrent(current=I)))
+    coils.add_coil_specification(
+        CoilSpecification(
+            name=name,
+            marker=name @ Vol,
+            # point inside the ring on +x; direction +y => counterclockwise about +z
+            topology=CoilTopologyClosed(x=Rm, y=0, z=z, dx=0, dy=1, dz=0),
+            type=CoilTypeStranded(number_of_turns=N),
+            excitation=CoilExcitationCurrent(current=I),
+        )
+    )
 ```
 
 The part of the solver output that the assistant showed:

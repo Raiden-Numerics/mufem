@@ -84,7 +84,10 @@ script, runs it and compares the result with the parallel-plate formula:
 ```python
 import mufem
 from mufem.electromagnetics.electrostatics import (
-    ElectrostaticsModel, ElectrostaticMaterial, ElectricPotentialCondition)
+    ElectrostaticsModel,
+    ElectrostaticMaterial,
+    ElectricPotentialCondition,
+)
 
 sim = mufem.Simulation.New("cube", "cube.msh", verbosity_level=mufem.Verbosity.WARNING)
 model = ElectrostaticsModel(order=2)
@@ -101,7 +104,7 @@ sim.run()
 sim.get_field_exporter().save()
 W = energy.evaluate()
 print("Stored energy [J]:", W)
-print("Analytic eps0*A*V^2/(2d) [J]:", 8.8541878128e-12*0.01*1/(2*0.1))
+print("Analytic eps0*A*V^2/(2d) [J]:", 8.8541878128e-12 * 0.01 * 1 / (2 * 0.1))
 ```
 
 The end of the solver output in `logs/case.log`:
@@ -150,8 +153,12 @@ import pyvista as pv
 mesh = pv.read("VisualizationOutput/field_1/field_1.pvd").combine()
 cut = mesh.clip(normal="y")  # cut through the center, keep y >= 0.05
 pl = pv.Plotter()
-pl.add_mesh(cut, scalars="Electric Potential", cmap="viridis",
-            scalar_bar_args={"title": "Electric Potential [V]"})
+pl.add_mesh(
+    cut,
+    scalars="Electric Potential",
+    cmap="viridis",
+    scalar_bar_args={"title": "Electric Potential [V]"},
+)
 pl.add_mesh(mesh.outline(), color="black")
 pl.add_axes()
 pl.show()
@@ -188,7 +195,11 @@ and a second case script. The original files stay unchanged:
 <summary>The materials in <code>case_dielectric.py</code></summary>
 
 ```python
-model.add_material(ElectrostaticMaterial("Dielectric", "Dielectric" @ mufem.Vol, ElectricPermittivityMethodRelativeConstant(4.0)))
+model.add_material(
+    ElectrostaticMaterial(
+        "Dielectric", "Dielectric" @ mufem.Vol, ElectricPermittivityMethodRelativeConstant(4.0)
+    )
+)
 model.add_material(ElectrostaticMaterial("Air", "Air" @ mufem.Vol))
 model.add_condition(ElectricPotentialCondition("V1", "Right" @ mufem.Bnd, 1.0))
 model.add_condition(ElectricPotentialCondition("V0", "Left" @ mufem.Bnd, 0.0))
