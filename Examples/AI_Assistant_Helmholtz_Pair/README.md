@@ -178,6 +178,67 @@ unchanged:
 > **Sign:** the gradient is negative, as expected. At z > 0 you are closer to
 > the reversed top coil, so B_z turns more negative.
 
+## 6. Explore the results in ParaView through an MCP server
+
+Through an MCP server such as the
+[ParaView MCP plugin](https://github.com/failed33/paraview-mcp), the assistant
+can work in a ParaView window that is already open. You and the assistant share
+the window: it sets up the views and measurements that you ask for in plain
+words, and you can take over with the mouse at any time. Below is a
+typical session with some example requests.
+
+```text
+ParaView: open results/, show both coils and the B field lines, colored by |B|.
+```
+
+<figure>
+  <img src="images/Helmholtz_ParaView_Field_Lines.png" alt="ParaView view of the two coils with closed magnetic field lines: straight and parallel between the coils, looping around each coil cross-section and closing far outside, colored by the magnitude of B on a logarithmic scale." width="80%">
+</figure>
+
+> - The two coils are loaded from `field_1` and `field_2`, the air from
+>   `field_3`.
+> - The field lines start on a line along x through the center. I trace them
+>   through the air and the coils together; with the air alone, lines stop
+>   where they enter a coil.
+> - |B| uses a logarithmic scale from 1e-5 to 3.5e-3 T, so that the weak field
+>   far out is visible as well.
+
+```text
+Show the volume where B is within 1 % of B at the center, cut in half by y = 0. How big is it?
+```
+
+<figure>
+  <img src="images/Helmholtz_ParaView_Uniform_Volume.png" alt="ParaView view of the back halves of the two coils and, between them, the region where B deviates less than 1 % from the center value, cut at y = 0; the cut face is colored by the deviation from 0 at the center to 0.01 at the edge." width="80%">
+</figure>
+
+> I took the relative deviation |B − B0| / |B0|, with B0 = 1.78548e-03 T at
+> the center, and drew the surface where it is 1 %. The cut face is colored by
+> the deviation.
+>
+> | | Extent |
+> |---|---|
+> | Diameter (x and y) | 38 mm (±19 mm) |
+> | Height on the axis | 31 mm (−15.4 to +15.5 mm) |
+> | Height, largest | 32.5 mm (±16.2 mm, off the axis) |
+> | Volume | 27.3 cm³ |
+>
+> The height on the axis agrees with the 31 mm from section 4. The region is
+> wider than it is tall, and slightly taller off the axis than on it.
+
+```text
+Split the window: plot Bz on the axis and on the x line at z = 0 next to the 3D view.
+```
+
+<figure>
+  <img src="images/Helmholtz_ParaView_Line_Plots.png" alt="ParaView window split in two: on the left the coils with the axis line in blue and the x line at z = 0 in orange; on the right a chart of B_z along both lines from -60 to 60 mm, both flat at about 1.785 mT in the middle, the x line curve flat over a wider range and dropping to nearly zero at 60 mm." width="80%">
+</figure>
+
+> Both curves start from the same 1.785 mT at the center. B_z stays within 1 %
+> over about 31 mm on the axis and about 38 mm on the x line, so the field is
+> uniform over a wider range in the radial direction. At x = ±60 mm, just
+> outside the coils, B_z drops to 0.1 mT; at z = ±60 mm on the axis it is
+> still 0.84 mT.
+
 ## What the session shows
 
 - The requests name everything that defines the case, so the assistant made
@@ -186,5 +247,8 @@ unchanged:
   the center field within 0.65 %, the uniform region within 0.3 mm, and the
   gradient within 0.13 %. It also named possible causes of the 0.65 %
   difference and said that it had not tested them.
+- With an MCP server for ParaView, the same conversation continues in the
+  ParaView window: the assistant built the views, measured the uniform region
+  in 3D and checked it against the result of section 4.
 
 More walkthroughs are on the [Examples](../README.md#ai-assistant) page.
